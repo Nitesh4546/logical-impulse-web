@@ -1,0 +1,290 @@
+---
+title: Showcase
+description: Screenshots of the Dynamic Island, Cheatsheet, application menu, desktop clocks, sidebars, and extra modules.
+---
+
+import Gallery from '../../components/Gallery.astro';
+import Screenshot from '../../components/Screenshot.astro';
+
+Every screenshot below was captured on an empty workspace (workspace 8) with no
+overlay notes open. Click any image to view it full size.
+
+## Dynamic Island
+
+Click the top bar island to expand it, or jump straight to a tab via IPC
+(`qs -c ii ipc call island tab dashboard|media|performance|tasks|ai`).
+
+<Gallery
+  id="dynamic-island"
+  slides={[
+    {
+      label: 'Dashboard',
+      src: '/assets/island-dashboard.png',
+      caption: 'Weather, system info, network speed, monthly calendar, quick meters, and mini media player.',
+    },
+    {
+      label: 'Media',
+      src: '/assets/island-media.png',
+      caption: 'Circular audio visualizer, playback controls, and animated Bongo Cat.',
+    },
+    {
+      label: 'Performance',
+      src: '/assets/island-performance.png',
+      caption: 'CPU, RAM, swap, and disk gauges with configurable warm and critical thresholds.',
+    },
+    {
+      label: 'Tasks',
+      src: '/assets/island-tasks.png',
+      caption: 'Task creation, due dates, priority flags, filtering, and Google Tasks sync.',
+    },
+    {
+      label: 'AI Usage',
+      src: '/assets/island-ai.png',
+      caption: 'Usage limits and reset timers for Claude Code, Codex, and Antigravity.',
+    },
+  ]}
+/>
+
+## Cheatsheet
+
+Open with <kbd>Super</kbd> + <kbd>/</kbd>, or call
+`qs -c ii ipc call cheatsheet openTab 0|1|2`.
+
+<Gallery
+  id="cheatsheet"
+  slides={[
+    {
+      label: 'Keybinds',
+      src: '/assets/cheatsheet-keybinds.png',
+      caption: 'Live viewer backed by hyprctl binds -j with wrapped descriptions and categories.',
+    },
+    {
+      label: 'Commands',
+      src: '/assets/cheatsheet-commands.png',
+      caption: 'Built-in and custom saved commands with search and JSON bulk import.',
+    },
+    {
+      label: 'Timetable',
+      src: '/assets/cheatsheet-timetable.png',
+      caption: 'Weekly schedule grid synced with Google Calendar and date-based task strips.',
+    },
+  ]}
+/>
+
+## Timetable views
+
+Tasks with due dates created inside the Dynamic Island show up inside the
+weekly timetable and the Dashboard calendar.
+
+<Gallery
+  id="timetable"
+  slides={[
+    {
+      label: 'Weekly schedule',
+      src: '/assets/cheatsheet-timetable.png',
+      caption: 'Full week grid updated every 5 minutes via gsync.py when Google Sync is configured.',
+    },
+    {
+      label: 'Tasks tab',
+      src: '/assets/island-tasks.png',
+      caption: 'Create and filter tasks that carry over into the timetable.',
+    },
+    {
+      label: 'Dashboard calendar',
+      src: '/assets/island-dashboard.png',
+      caption: 'Monthly calendar view with event markers accessible from the top bar.',
+    },
+  ]}
+/>
+
+## Application menu and launcher
+
+Press <kbd>Super</kbd> and type `>` to browse installed applications. Change the
+layout with `search.appMenuStyle` in `~/.config/logical-impulse/config.json`.
+
+<Gallery
+  id="app-menu"
+  slides={[
+    {
+      label: 'Categorized grid',
+      src: '/assets/app-menu-categorized.png',
+      caption: 'Category filter strip above an icon grid (search.appMenuStyle: "categorized", prefix >).',
+    },
+    {
+      label: 'Icon grid',
+      src: '/assets/app-menu-grid.png',
+      caption: 'Flat icon grid without category tabs (search.appMenuStyle: "grid", prefix >).',
+    },
+    {
+      label: 'List view',
+      src: '/assets/app-menu-list.png',
+      caption: 'Alphabetical list with letter separators and app actions (search.appMenuStyle: "list", prefix >).',
+    },
+    {
+      label: 'Quick actions',
+      src: '/assets/app-menu-actions.png',
+      caption: 'Built-in shell commands such as /dark, /light, /wallpaper, /todo, and /wipeclipboard (prefix /).',
+    },
+    {
+      label: 'Emoji picker',
+      src: '/assets/app-menu-emojis.png',
+      caption: 'Searchable emoji picker (Super + . or prefix :).',
+    },
+    {
+      label: 'Workspace overview',
+      src: '/assets/app-menu-overview.png',
+      caption: 'Live 10-workspace overview with window thumbnails (Super / Super + Tab).',
+    },
+  ]}
+/>
+
+## Desktop clock varieties
+
+Configured under `background.widgets.clock` in
+`~/.config/logical-impulse/config.json` or **Settings -> Widgets**.
+
+<div class="li-shot-grid">
+  <Screenshot
+    src="/assets/clock-cookie.png"
+    alt="Cookie analog desktop clock widget"
+    title="Cookie (analog)"
+    caption="Scalloped Material 3 analog clock with configurable sides, hands, dial numbers, and date indicator."
+  />
+  <Screenshot
+    src="/assets/clock-digital-classic.png"
+    alt="Digital Classic horizontal desktop clock widget"
+    title="Digital Classic (horizontal)"
+    caption="Horizontal Google Sans Flex readout with optional date line."
+  />
+  <Screenshot
+    src="/assets/clock-digital-classic-vertical.png"
+    alt="Digital Classic vertical desktop clock widget"
+    title="Digital Classic (vertical)"
+    caption="Stacked vertical layout for side-edge placement."
+  />
+  <Screenshot
+    src="/assets/clock-digital-stacked.png"
+    alt="Digital Stacked desktop clock widget"
+    title="Digital Stacked"
+    caption="Hours over minutes with adaptive accent coloring."
+  />
+</div>
+
+## Sidebars
+
+### Left sidebar (<kbd>Super</kbd> + <kbd>A</kbd>)
+
+Placeholder text is used on the Notes screenshot.
+
+<Gallery
+  id="sidebar-left"
+  slides={[
+    {
+      label: 'Intelligence',
+      src: '/assets/sidebar-left-intelligence.png',
+      caption: 'AI chat panel supporting Gemini and Ollama models with / commands.',
+    },
+    {
+      label: 'Notes',
+      src: '/assets/sidebar-left-notes.png',
+      caption: 'Markdown scratchpad with autosave (~/.local/state/quickshell/user/notes.txt).',
+    },
+    {
+      label: 'Translate',
+      src: '/assets/sidebar-left-translate.png',
+      caption: 'Auto-detect translator panel with quick copy actions.',
+    },
+  ]}
+/>
+
+### Right sidebar (<kbd>Super</kbd> + <kbd>N</kbd>)
+
+Quick toggles (including Wi-Fi hotspot) and notifications sit above the
+bottom tool strip.
+
+<Gallery
+  id="sidebar-right"
+  slides={[
+    {
+      label: 'Stopwatch',
+      src: '/assets/sidebar-right-stopwatch.png',
+      caption: 'Elapsed timer with lap recording and Space / R / L shortcuts.',
+    },
+    {
+      label: 'Calendar',
+      src: '/assets/sidebar-right-calendar.png',
+      caption: 'Monthly calendar with synced event markers.',
+    },
+    {
+      label: 'To Do',
+      src: '/assets/sidebar-right-todo.png',
+      caption: 'Unfinished and done task lists shared with the Dynamic Island.',
+    },
+    {
+      label: 'Pomodoro',
+      src: '/assets/sidebar-right-pomodoro.png',
+      caption: 'Focus countdown timer with circular progress ring.',
+    },
+  ]}
+/>
+
+## More views
+
+<div class="li-shot-grid" id="more">
+  <Screenshot
+    src="/assets/wallpaper-selector.png"
+    alt="Wallpaper selector overlay"
+    title="Wallpaper selector"
+    caption="Ctrl + Super + T. Runs Matugen templates and native Quickshell reveal transitions."
+  />
+  <Screenshot
+    src="/assets/learning-paths.png"
+    alt="Learning Paths dashboard"
+    title="Learning Paths"
+    caption="Import .zip learning apps, manage local servers, and track streaks and heatmaps."
+  />
+  <Screenshot
+    src="/assets/layout-picker.png"
+    alt="Layout picker overlay"
+    title="Layout picker"
+    caption="Switch window layouts and presets via IPC (qs -c ii ipc call layoutPicker toggle)."
+  />
+  <Screenshot
+    src="/assets/session-menu.png"
+    alt="Blurred session power menu"
+    title="Session menu"
+    caption="Ctrl + Alt + Delete. Lock, suspend, logout, hibernate, reboot, and power off."
+  />
+</div>
+
+## Widget reference
+
+### Desktop (background) widgets
+
+Location: `dots/.config/quickshell/ii/modules/ii/background/widgets/`
+
+| Widget | Description |
+| --- | --- |
+| **Clock** | Cookie (analog), Digital Classic (horizontal/vertical), and Digital Stacked |
+| **System Monitor** | Live CPU, memory, and system resource readout |
+| **App Usage** | Daily screen time and top apps breakdown |
+| **Todo** | Desktop task card synced with Dynamic Island and Google Tasks |
+| **Media Player** | Playback card with cover art and controls |
+| **Weather** | Current conditions and forecast |
+| **Audio Visualizer** | Reactive Cava audio bars |
+| **Custom Image** | Pin an image directly on the wallpaper layer |
+
+### Overlay widgets (<kbd>Super</kbd> + <kbd>G</kbd>)
+
+Location: `dots/.config/quickshell/ii/modules/ii/overlay/`
+
+| Widget | Description |
+| --- | --- |
+| **Notes** | Floating scratchpad above active windows |
+| **Resources** | Live CPU, RAM, swap, and system telemetry |
+| **Volume Mixer** | Per-application volume and mute sliders |
+| **Recorder** | Quick screen recording controls |
+| **Floating Image** | Reference image pinned above windows |
+| **Crosshair** | Configurable screen crosshair |
+| **FPS Limiter** | Quick FPS limiter control |
+

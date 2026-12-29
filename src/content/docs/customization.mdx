@@ -1,0 +1,114 @@
+---
+title: Customization
+description: Quickshell config.json options, Hyprland Lua overrides, and optional Google Sync setup.
+---
+
+Most options can be changed graphically from Settings (<kbd>Super</kbd> +
+<kbd>I</kbd>), or directly in the config files below.
+
+## Quickshell config
+
+Shell settings live at `~/.config/logical-impulse/config.json`. Settings pages
+under `modules/settings/`:
+
+- `QuickConfig` — wallpaper, transitions, light/dark mode, quick toggles
+- `GeneralConfig` — core behavior, time format, animations
+- `BarConfig` and `BarPillsConfig` — classic vs. pill bar, Dynamic Island tabs and thresholds
+- `WidgetsConfig` — clock varieties, System Monitor, Todo, App Usage, Weather, Visualizer
+- `InterfaceConfig` — layout, overview, appearance
+- `ServicesConfig`, `UsageConfig`, `WeatherConfigSection`, `AdvancedConfig`, and `About`
+
+Example snippet from `~/.config/logical-impulse/config.json`:
+
+```json
+{
+  "bar": {
+    "style": "pills",
+    "island": {
+      "enable": true,
+      "defaultTab": "dashboard",
+      "rememberLastTab": true,
+      "tabs": {
+        "dashboard": true,
+        "media": true,
+        "performance": true,
+        "tasks": true,
+        "aiUsage": true
+      }
+    }
+  },
+  "search": {
+    "appMenuStyle": "categorized"
+  },
+  "background": {
+    "widgets": {
+      "clock": {
+        "enable": true,
+        "style": "digital",
+        "styleLocked": "cookie",
+        "digital": {
+          "style": "stacked",
+          "vertical": true,
+          "showDate": true
+        }
+      }
+    }
+  }
+}
+```
+
+Valid values seen in the QML sources:
+
+- `bar.style`: `"pills"` or classic bar style
+- `search.appMenuStyle`: `"categorized"`, `"grid"`, or `"list"`
+- `background.widgets.clock.style`: `"cookie"` or `"digital"`
+- `background.widgets.clock.digital.style`: `"classic"` (set `vertical` to `true` or `false`) or `"stacked"`
+
+## Hyprland Lua overrides
+
+Put personal Hyprland edits in `~/.config/hypr/custom/` so updates to
+`~/.config/hypr/hyprland/` do not overwrite them:
+
+| File / folder | Purpose |
+| --- | --- |
+| `env.lua` | Environment variables *(empty placeholder)* |
+| `execs.lua` | Startup commands *(empty placeholder)* |
+| `general.lua` | Layout, gaps, and input settings *(keeps `require("hyprland.shellOverrides.main")` so shell overrides preload first)* |
+| `keybinds.lua` | Personal keybindings *(empty placeholder)* |
+| `rules.lua` | Window and layer rules *(empty placeholder)* |
+| `variables.lua` | Custom variables *(empty placeholder)* |
+| `plugins/` | Plugin overrides (e.g. `hypr-window-rotate.so`) |
+| `scripts/` | Custom helper scripts |
+
+### Switching workspaces from Lua / `hyprctl`
+
+Because the Hyprland config uses Lua, `hyprctl dispatch workspace 8` will fail
+with a Lua syntax error. Use `hyprctl eval` with `hl.dsp.focus` instead:
+
+```bash
+hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 8 }))'
+```
+
+## Google Calendar and Tasks sync (optional)
+
+`scripts/google/gsync.py` syncs every 5 minutes and notifies on sync errors. It
+copies your OAuth `credentials.json` to
+`~/.local/state/google/credentials.json` (never committed to git).
+
+Open the local HTML walkthrough shipped with the dotfiles:
+
+```bash
+~/.config/quickshell/ii/scripts/google/open-guide.sh
+```
+
+## Other local paths
+
+| Path | Contents |
+| --- | --- |
+| `~/.config/logical-impulse/config.json` | Live Quickshell configuration |
+| `~/.local/state/quickshell/.venv` | Python virtual environment |
+| `~/.local/state/quickshell/states.json` | Persistent UI state (e.g., right sidebar active tab) |
+| `~/.local/state/quickshell/user/notes.txt` | Left sidebar Notes content |
+| `~/.local/bin/wifi-hotspot` | Wi-Fi hotspot helper installed by `3.files.sh` |
+| `~/.config/kitty/` | Kitty terminal config (`Ctrl+Backspace` mapped to `\x17`) |
+

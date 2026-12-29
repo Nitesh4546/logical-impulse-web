@@ -1,109 +1,49 @@
-# logical-impulse — Documentation & Showcase Website
+# logical-impulse-web
 
-Official documentation and interactive showcase website for [**Nitesh4546/logical-impulse**](https://github.com/Nitesh4546/logical-impulse) — a customized **Hyprland (Lua) + Quickshell (`ii`)** dotfiles setup built on [**end-4/dots-hyprland**](https://github.com/end-4/dots-hyprland).
+Documentation and showcase site for [Nitesh4546/logical-impulse](https://github.com/Nitesh4546/logical-impulse), built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/).
 
-Inspired by the layout and documentation style of [ii.clsty.link/en/](https://ii.clsty.link/en/).
+Live site: https://nitesh4546.github.io/logical-impulse-web/
 
----
-
-## Features & Sections
-
-- **Homepage** — Hero banner with the `logical-impulse` logo, quick links (`Showcase`, `Install Guide`, `GitHub`), desktop preview, and feature highlight cards.
-- **Showcase** — Interactive, auto-cycling slideshows (smooth horizontal sliding transitions, pause on hover, arrow/dot navigation, and fullscreen lightbox) covering:
-  - **Dynamic Island (5 tabs):** Dashboard, Media, Performance, Tasks, and AI Usage
-  - **Cheatsheet (3 tabs):** Keybinds, Commands, and Timetable
-  - **Timetable & Scheduling:** Weekly schedule, Tasks integration, and Dashboard calendar
-  - **Application Menu & Launcher Options:** Categorized Grid, Icon Grid, List View, Quick Actions (`/`), Emoji Picker (`:`), and Workspace Overview
-  - **Desktop Widgets & Clock Varieties:** Cookie (analog), Digital Classic (horizontal & vertical), and Digital Stacked, plus desktop & overlay widget tables
-  - **Left Sidebar (3 tabs):** Intelligence, Notes, and Translate
-  - **Right Sidebar (4 tools):** Stopwatch, Calendar, To Do, and Pomodoro
-  - **Additional Previews:** Wallpaper Selector, Learning Paths, Layout Picker, and Frosted Session Menu
-  - **Top 10 Standout Features:** Interactive cards — click any feature to open a preview modal with live screenshot(s), description, keybind, and IPC command
-- **Documentation Pages**
-  - **Introduction** — Project overview, core stack, and differences from upstream
-  - **Install / Update / Uninstall** — Documented directly from `./setup` and `sdata/` scripts (`install`, `install-deps`, `install-setups`, `install-files`, `install-plugins`, `exp-update`, `exp-merge`, `resetfirstrun`, `uninstall`, `checkdeps`, `diagnose`)
-  - **Usage & Keybinds** — Shortcuts for shell overlays, windows/workspaces, screen tools, and custom IPC hooks
-  - **Configuration** — `~/.config/logical-impulse/config.json`, `~/.config/hypr/custom/*.lua`, Settings pages, and optional Google Sync setup
-  - **Troubleshooting & FAQ / Meta Q&A** — Placeholder sections (*Coming soon*)
-  - **Credits** — Full attribution for upstream, inspirations, frameworks, and music
-- **Dark / Light Theme Toggle** — Material 3–inspired dark and light modes with responsive mobile sidebar navigation.
-
----
-
-## Tech Stack
-
-- [React 18](https://react.dev/)
-- [Vite 6](https://vite.dev/)
-- [Lucide Icons](https://lucide.dev/)
-- Plain CSS with CSS custom properties (no runtime CSS framework overhead)
-
----
-
-## Project Structure
+## Structure
 
 ```text
-logical-impulse-web/
-├── index.html
-├── package.json
-├── vite.config.js
-├── public/
-│   └── assets/                 # Logo SVG & clean workspace 8 screenshots
+├── astro.config.mjs            # site, base (/logical-impulse-web), Starlight nav & fonts
+├── .github/workflows/deploy.yml# GitHub Pages build and deploy workflow
+├── public/assets/              # Desktop screenshots (captured on workspace 8) & logo.svg
 └── src/
-    ├── main.jsx                # Entry point
-    ├── App.jsx                 # Navbar, sidebar layout, routing, theme toggle & footer
+    ├── content.config.ts       # Starlight docs content collection
+    ├── styles/custom.css       # Palette from desktop screenshots, Figtree & JetBrains Mono
     ├── components/
-    │   ├── Slideshow.jsx       # Auto-cycling horizontal slideshow with lightbox
-    │   ├── CodeBlock.jsx       # Copyable code block
-    │   └── Callout.jsx         # Info / tip / warning alert boxes
-    ├── data/
-    │   └── siteData.js         # Navigation, slides, widgets, Top 10 features & links
-    ├── pages/
-    │   ├── HomePage.jsx        # Landing page hero & feature cards
-    │   └── DocsContent.jsx     # All documentation pages & interactive Top 10 modal
-    └── styles/
-        └── index.css           # Dark/light theme variables & responsive styles
+    │   ├── Gallery.astro       # Tabbed screenshot viewer + click-to-zoom dialog
+    │   ├── Screenshot.astro    # Bordered screenshot card with caption
+    │   └── Footer.astro        # Footer override with upstream and repo links
+    └── content/docs/
+        ├── index.mdx           # Homepage (hero, 4 main features, compact list, credits)
+        ├── showcase.mdx        # Dynamic Island, Cheatsheet, app menu, clocks, sidebars
+        ├── installation.mdx    # Install, update (with git stash / pop), uninstall
+        ├── keybinds.mdx        # Shortcuts, launcher prefixes, IPC commands
+        ├── customization.mdx   # config.json, Hyprland Lua overrides, Google Sync
+        └── troubleshooting.mdx # ./diagnose, ./setup checkdeps, recovery steps
 ```
 
----
-
-## Local Development
-
-### Prerequisites
-- Node.js 18+
-- `npm`
-
-### Commands
+## Local development
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build production bundle (outputs to dist/)
-npm run build
-
-# Preview production build locally
+npm run dev      # http://localhost:4321/logical-impulse-web/
+npm run build    # outputs to dist/
 npm run preview
 ```
 
----
+## Deployment
+
+Pushes to `main` run `.github/workflows/deploy.yml` and publish `dist/` to GitHub Pages.
 
 ## Credits
 
-- **Upstream base:** [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
-- **Inspiration & features adapted from:**
-  - [duxlabs-dev/dux-shell](https://github.com/duxlabs-dev/dux-shell)
-  - [XephyLon/immaterial-impulse](https://github.com/XephyLon/immaterial-impulse)
-  - [pctrade/end4-pC](https://github.com/pctrade/end4-pC)
-- **Compositor:** [Hyprland](https://hyprland.org/)
-- **Shell framework:** [Quickshell](https://quickshell.outfoxxed.me/)
-- **Theming:** [Matugen](https://github.com/InioX/matugen)
-- **Showcase video music:** Japanese (Royalty Free Music) - "WINDING TIDES" by Kuukiko
+- Upstream base: [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
+- Inspiration and adapted features: [duxlabs-dev/dux-shell](https://github.com/duxlabs-dev/dux-shell), [XephyLon/immaterial-impulse](https://github.com/XephyLon/immaterial-impulse), [pctrade/end4-pC](https://github.com/pctrade/end4-pC)
+- Stack: [Hyprland](https://hyprland.org/), [Quickshell](https://quickshell.outfoxxed.me/), [Matugen](https://github.com/InioX/matugen)
+- Showcase video music: Japanese (Royalty Free Music) - "WINDING TIDES" by Kuukiko
 
----
-
-## License
-
-Licensed under the **GPL-3.0 License**.
+Licensed under GPL-3.0.

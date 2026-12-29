@@ -1,0 +1,120 @@
+---
+title: logical-impulse
+description: Customized Hyprland (Lua) and Quickshell (ii) dotfiles built on end-4/dots-hyprland.
+template: splash
+---
+
+<div class="li-home not-content">
+  <figure class="li-hero-shot">
+    <img src="/logical-impulse-web/assets/desktop.png" alt="logical-impulse desktop with pill bar, workspace indicator, and stacked digital clock" />
+  </figure>
+
+  <section class="li-hero-copy">
+    <h1>logical-impulse</h1>
+    <p>My Hyprland (Lua) and Quickshell (<code>ii</code>) dotfiles, forked from <code>end-4/dots-hyprland</code> with a pill bar, a 5-tab Dynamic Island, a live cheatsheet, Learning Paths, and Google Calendar and Tasks sync.</p>
+    <div class="li-actions">
+      <a class="li-btn li-btn-primary" href="/logical-impulse-web/showcase/">Showcase</a>
+      <a class="li-btn" href="/logical-impulse-web/installation/">Quick Start</a>
+      <a class="li-btn" href="https://github.com/Nitesh4546/logical-impulse">GitHub</a>
+    </div>
+  </section>
+
+  <h2 class="li-section-label">Main features</h2>
+  <section class="li-feature-list">
+    <article class="li-feature-row">
+      <figure class="li-feature-media">
+        <img src="/logical-impulse-web/assets/island-dashboard.png" alt="Dynamic Island Dashboard tab showing weather, calendar, system meters, network speed, and mini media player" loading="lazy" />
+      </figure>
+      <div class="li-feature-text">
+        <h3>Dynamic Island</h3>
+        <p>The top-center bar capsule expands into five tabs: Dashboard, Media (with visualizer and Bongo Cat), Performance gauges, Tasks, and AI Usage limits for Claude Code, Codex, and Antigravity.</p>
+        <span class="li-feature-meta">Click the top bar or run <code>qs -c ii ipc call island toggle</code></span>
+        <br />
+        <a class="li-inline-link" href="/logical-impulse-web/showcase/#dynamic-island">View all 5 tabs &rarr;</a>
+      </div>
+    </article>
+
+    <article class="li-feature-row reverse">
+      <figure class="li-feature-media">
+        <img src="/logical-impulse-web/assets/cheatsheet-keybinds.png" alt="Cheatsheet Keybinds tab displaying live Hyprland keybindings" loading="lazy" />
+      </figure>
+      <div class="li-feature-text">
+        <h3>Cheatsheet and Timetable</h3>
+        <p>Reads live bindings from <code>hyprctl binds -j</code>, manages built-in and saved commands with JSON bulk import, and displays a weekly timetable fed by Google Calendar and due-dated tasks.</p>
+        <span class="li-feature-meta">Shortcut: <kbd>Super</kbd> + <kbd>/</kbd></span>
+        <br />
+        <a class="li-inline-link" href="/logical-impulse-web/showcase/#cheatsheet">View all 3 tabs &rarr;</a>
+      </div>
+    </article>
+
+    <article class="li-feature-row">
+      <figure class="li-feature-media">
+        <img src="/logical-impulse-web/assets/learning-paths.png" alt="Learning Paths dashboard with path cards, calendar grid, and activity heatmap" loading="lazy" />
+      </figure>
+      <div class="li-feature-text">
+        <h3>Learning Paths</h3>
+        <p>Imports static, SPA, or dynamic <code>.zip</code> web apps straight into the shell, starts or stops per-path local servers, and tracks daily progress with streaks and a 16-week activity heatmap.</p>
+        <span class="li-feature-meta">IPC: <code>qs -c ii ipc call learningPaths toggle</code></span>
+        <br />
+        <a class="li-inline-link" href="/logical-impulse-web/showcase/#more">See more views &rarr;</a>
+      </div>
+    </article>
+
+    <article class="li-feature-row reverse">
+      <figure class="li-feature-media">
+        <img src="/logical-impulse-web/assets/wallpaper-selector.png" alt="Wallpaper selector overlay open over the desktop" loading="lazy" />
+      </figure>
+      <div class="li-feature-text">
+        <h3>Wallpapers and theming</h3>
+        <p>Built-in Quickshell wallpaper transitions (<code>none</code>, <code>fade</code>, <code>wipe</code>, <code>zoom</code>, <code>circle</code>) paired with Matugen templates so Hyprland, Quickshell, Kitty, Dolphin, Qt/Kvantum, and GTK match your wallpaper.</p>
+        <span class="li-feature-meta">Shortcut: <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>T</kbd></span>
+        <br />
+        <a class="li-inline-link" href="/logical-impulse-web/customization/#quickshell-config">Configuration notes &rarr;</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="li-more-section">
+    <h2 class="li-section-label">Also included</h2>
+    <ul class="li-compact-list">
+      <li>
+        <strong>Three application menu styles</strong>
+        <span>Set <code>search.appMenuStyle</code> to <code>categorized</code>, <code>grid</code>, or <code>list</code> (prefix <code>&gt;</code>), plus actions (<code>/</code>), emojis (<code>:</code>), and the live workspace overview.</span>
+      </li>
+      <li>
+        <strong>Desktop clock and widgets</strong>
+        <span>Cookie analog, Digital Classic (horizontal or vertical), and Digital Stacked clocks, plus System Monitor, App Usage, Todo, Media Player, Weather, Audio Visualizer, and Custom Image.</span>
+      </li>
+      <li>
+        <strong>Left and right sidebars</strong>
+        <span>Left (<kbd>Super</kbd> + <kbd>A</kbd>): Intelligence, Notes, Translate. Right (<kbd>Super</kbd> + <kbd>N</kbd>): quick toggles, notifications, Stopwatch, Calendar, To Do, and Pomodoro.</span>
+      </li>
+      <li>
+        <strong>Google Calendar and Tasks sync</strong>
+        <span><code>gsync.py</code> polls every 5 minutes using a local copy of <code>credentials.json</code> under <code>~/.local/state/google/</code>.</span>
+      </li>
+      <li>
+        <strong>Screen tools and Wi-Fi hotspot</strong>
+        <span>Region snip, screen recording with audio, OCR, QR scanner, screen translator, color picker, and a hotspot toggle backed by <code>~/.local/bin/wifi-hotspot</code>.</span>
+      </li>
+      <li>
+        <strong>Layout picker and session menu</strong>
+        <span>Switch window layouts from the shell and open the blurred lock, suspend, logout, hibernate, reboot, and power menu with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Delete</kbd>.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="li-credits" id="credits">
+    <h2>Built on end-4/dots-hyprland</h2>
+    <p>The base compositor config, shell structure, Matugen integration, and setup framework come from <a href="https://github.com/end-4/dots-hyprland">end-4/dots-hyprland</a>. What I changed or added in this fork:</p>
+    <ul>
+      <li>Pill-style top bar with anti-aliased capsules (<code>BarCapsule.qml</code>) and the expandable 5-tab Dynamic Island (including the AI Usage tab).</li>
+      <li>Cheatsheet additions: searchable Commands with JSON bulk import and the weekly Timetable integrated with tasks.</li>
+      <li>Learning Paths workspace (<code>modules/ii/learningPaths/</code> and <code>scripts/learningpaths.py</code>).</li>
+      <li>Native Quickshell wallpaper reveal transitions (<code>none</code>, <code>fade</code>, <code>wipe</code>, <code>zoom</code>, <code>circle</code>).</li>
+      <li>Google Calendar and Tasks 5-minute sync script with a local HTML setup guide (<code>scripts/google/</code>).</li>
+      <li>Three selectable app menu styles (<code>categorized</code>, <code>grid</code>, <code>list</code>), Wi-Fi hotspot service and helper script, and Hyprland Lua config layout with user overrides under <code>~/.config/hypr/custom/</code>.</li>
+    </ul>
+    <p style="margin-top: 1rem;">Other projects and credits: <a href="https://github.com/duxlabs-dev/dux-shell">duxlabs-dev/dux-shell</a>, <a href="https://github.com/XephyLon/immaterial-impulse">XephyLon/immaterial-impulse</a>, <a href="https://github.com/pctrade/end4-pC">pctrade/end4-pC</a>, <a href="https://hyprland.org/">Hyprland</a>, <a href="https://quickshell.outfoxxed.me/">Quickshell</a>, and <a href="https://github.com/InioX/matugen">Matugen</a>. Showcase video music: Japanese (Royalty Free Music) &ndash; &ldquo;WINDING TIDES&rdquo; by Kuukiko.</p>
+  </section>
+</div>

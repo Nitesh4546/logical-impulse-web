@@ -1,0 +1,250 @@
+---
+import config from 'virtual:starlight/user-config';
+
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+
+const hasSidebar = Boolean(Astro.locals.starlightRoute?.hasSidebar);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navLinks = [
+  { label: 'Showcase', href: `${base}/showcase/` },
+  { label: 'Install', href: `${base}/installation/` },
+  { label: 'Keybinds', href: `${base}/keybinds/` },
+  { label: 'Config', href: `${base}/customization/` },
+  { label: 'Troubleshooting', href: `${base}/troubleshooting/` },
+  { label: 'Credits', href: `${base}/credits/` },
+];
+
+function isActive(href: string) {
+  return path === href.replace(/\/$/, '');
+}
+---
+
+<div class:list={['header sl-flex li-header', { 'has-sidebar': hasSidebar }]}>
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+
+  {!hasSidebar && (
+    <nav class="li-top-nav" aria-label="Main navigation">
+      {navLinks.map((item) => (
+        <a
+          href={item.href}
+          class:list={['li-nav-link', { 'is-active': isActive(item.href) }]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  )}
+
+  <div class="sl-flex print:hidden li-search-wrap">
+    {shouldRenderSearch && <Search />}
+  </div>
+
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons">
+      <SocialIcons />
+    </div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+
+  {!hasSidebar && (
+    <details class="li-mobile-menu print:hidden">
+      <summary class="li-mobile-trigger" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </summary>
+      <div class="li-mobile-panel">
+        <nav class="li-mobile-links" aria-label="Mobile navigation">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class:list={['li-nav-link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div class="li-mobile-controls">
+          <SocialIcons />
+          <ThemeSelect />
+        </div>
+      </div>
+    </details>
+  )}
+</div>
+
+<style>
+  .header {
+    gap: var(--sl-nav-gap);
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+
+  .title-wrapper {
+    overflow: clip;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    min-width: 0;
+  }
+
+  .li-top-nav {
+    display: none;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .li-nav-link {
+    padding: 0.35rem 0.62rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .li-nav-link:hover {
+    color: var(--sl-color-white);
+    background: color-mix(in srgb, var(--sl-color-white) 7%, transparent);
+    text-decoration: none;
+  }
+
+  .li-nav-link.is-active {
+    color: var(--sl-color-accent);
+    background: var(--sl-color-accent-low);
+    font-weight: 600;
+  }
+
+  .li-search-wrap {
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .right-group,
+  .social-icons {
+    gap: 0.9rem;
+    align-items: center;
+  }
+
+  .social-icons::after {
+    content: '';
+    height: 1.5rem;
+    border-inline-end: 1px solid var(--sl-color-hairline);
+  }
+
+  /* Homepage mobile dropdown menu */
+  .li-mobile-menu {
+    position: relative;
+    display: block;
+  }
+
+  @media (min-width: 64rem) {
+    .li-top-nav {
+      display: flex;
+    }
+
+    .li-mobile-menu {
+      display: none;
+    }
+  }
+
+  .li-mobile-trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    background: var(--sl-color-bg-nav);
+    border: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+
+  .li-mobile-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .li-mobile-panel {
+    position: fixed;
+    top: var(--sl-nav-height);
+    left: 0;
+    right: 0;
+    background: var(--sl-color-bg-nav);
+    border-bottom: 1px solid var(--sl-color-hairline);
+    padding: 0.85rem 1rem 1rem;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .li-mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .li-mobile-links .li-nav-link {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .li-mobile-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  @media (max-width: 49.99rem) {
+    .header:not(.has-sidebar) {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .header:not(.has-sidebar) .title-wrapper {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (min-width: 50rem) {
+    .header.has-sidebar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-content: center;
+      gap: 1rem;
+    }
+
+    .header:not(.has-sidebar) {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-content: center;
+      gap: 1rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .header:not(.has-sidebar) {
+      grid-template-columns: auto auto 1fr auto;
+      gap: 1.1rem;
+    }
+  }
+</style>

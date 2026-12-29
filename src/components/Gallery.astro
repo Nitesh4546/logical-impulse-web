@@ -1,0 +1,146 @@
+---
+interface Slide {
+  label: string;
+  src: string;
+  alt?: string;
+  caption: string;
+}
+
+interface Props {
+  id: string;
+  slides: Slide[];
+}
+
+const { id, slides } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="li-gallery not-content" data-gallery={id}>
+  <div class="li-gallery-bar">
+    <div class="li-gallery-tabs" role="tablist" aria-label={id}>
+      {slides.map((slide, idx) => (
+        <button
+          type="button"
+          class="li-gallery-tab"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-tab-index={idx}
+        >
+          {slide.label}
+        </button>
+      ))}
+    </div>
+    {slides.length > 1 && (
+      <div class="li-gallery-nav">
+        <span class="li-gallery-count" data-count>1 / {slides.length}</span>
+        <button type="button" class="li-gallery-arrow" data-prev aria-label="Previous slide">
+          &lsaquo;
+        </button>
+        <button type="button" class="li-gallery-arrow" data-next aria-label="Next slide">
+          &rsaquo;
+        </button>
+      </div>
+    )}
+  </div>
+
+  <div class="li-gallery-stage">
+    {slides.map((slide, idx) => (
+      <img
+        src={`${base}${slide.src}`}
+        alt={slide.alt || `${slide.label} — ${slide.caption}`}
+        loading={idx === 0 ? 'eager' : 'lazy'}
+        class={idx === 0 ? 'is-active' : ''}
+        data-slide-index={idx}
+        data-label={slide.label}
+        data-caption={slide.caption}
+      />
+    ))}
+  </div>
+
+  <div class="li-gallery-caption" data-caption-box>
+    <strong>{slides[0].label}:</strong> {slides[0].caption}
+  </div>
+</div>
+
+<script>
+  function ensureLightbox(): HTMLDialogElement {
+    let dialog = document.querySelector<HTMLDialogElement>('dialog.li-lightbox');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'li-lightbox';
+      dialog.innerHTML = `
+        <div class="li-lightbox-head">
+          <span data-lb-title></span>
+          <button type="button" class="li-lightbox-close">Close</button>
+        </div>
+        <img class="li-lightbox-img" alt="" />
+      `;
+      document.body.appendChild(dialog);
+      dialog.querySelector('.li-lightbox-close')?.addEventListener('click', () => dialog?.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog?.close();
+      });
+    }
+    return dialog;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab-index]'));
+    const imgs = Array.from(root.querySelectorAll<HTMLImageElement>('[data-slide-index]'));
+    const countEl = root.querySelector<HTMLElement>('[data-count]');
+    const captionEl = root.querySelector<HTMLElement>('[data-caption-box]');
+    let current = 0;
+
+    const show = (next: number) => {
+      current = (next + imgs.length) % imgs.length;
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === current ? 'true' : 'false'));
+      imgs.forEach((im, i) => im.classList.toggle('is-active', i === current));
+      if (countEl) countEl.textContent = `${current + 1} / ${imgs.length}`;
+      const active = imgs[current];
+      if (captionEl && active) {
+        captionEl.innerHTML = '';
+        const strong = document.createElement('strong');
+        strong.textContent = `${active.dataset.label || ''}: `;
+        captionEl.append(strong, document.createTextNode(active.dataset.caption || ''));
+      }
+    };
+
+    tabs.forEach((tab, idx) => tab.addEventListener('click', () => show(idx)));
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+
+    imgs.forEach((im) => {
+      im.addEventListener('click', () => {
+        const dialog = ensureLightbox();
+        const lbImg = dialog.querySelector<HTMLImageElement>('.li-lightbox-img');
+        const lbTitle = dialog.querySelector<HTMLElement>('[data-lb-title]');
+        if (lbImg) {
+          lbImg.src = im.currentSrc || im.src;
+          lbImg.alt = im.alt;
+        }
+        if (lbTitle) lbTitle.textContent = im.dataset.label || '';
+        dialog.showModal();
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLImageElement>('[data-zoom]').forEach((im) => {
+    if (im.dataset.zoomReady) return;
+    im.dataset.zoomReady = '1';
+    im.addEventListener('click', () => {
+      const dialog = ensureLightbox();
+      const lbImg = dialog.querySelector<HTMLImageElement>('.li-lightbox-img');
+      const lbTitle = dialog.querySelector<HTMLElement>('[data-lb-title]');
+      if (lbImg) {
+        lbImg.src = im.currentSrc || im.src;
+        lbImg.alt = im.alt;
+      }
+      if (lbTitle) lbTitle.textContent = im.dataset.zoom || im.alt;
+      dialog.showModal();
+    });
+  });
+</script>
+

@@ -1,0 +1,147 @@
+---
+title: Installation
+description: Install, update, and uninstall logical-impulse using the ./setup script.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../components/Screenshot.astro';
+
+Everything is installed through `./setup` in the
+[Nitesh4546/logical-impulse](https://github.com/Nitesh4546/logical-impulse)
+repository.
+
+<Aside type="caution" title="Run as a normal user">
+  `./setup` calls `prevent_sudo_or_root` and exits if you run it with `sudo` or
+  as `root`. Run it as your regular user; it prompts for `sudo` only on steps
+  that need it.
+</Aside>
+
+## Install
+
+```bash
+cd ~/.cache
+git clone https://github.com/Nitesh4546/logical-impulse
+cd logical-impulse
+./setup install
+```
+
+Do not use a shallow clone (`--depth 1`): `1.deps-router.sh` relies on git commit history for `latest_commit_timestamp()`.
+
+Note from `0.greeting.sh`: the installer does not handle system-level hardware drivers (such as Nvidia drivers); install those yourself first. It also asks whether you want to confirm each command (`y` default, `n` automatic, `a` abort).
+
+### Supported distributions
+
+Dependency scripts exist under `sdata/` for:
+
+- **Arch Linux** (`sdata/dist-arch/`, primary)
+- **Fedora** (`sdata/dist-fedora/`)
+- **Gentoo** (`sdata/dist-gentoo/`)
+- **Nix** (`sdata/dist-nix/`)
+
+### What `./setup install` runs
+
+1. **Greeting (`sdata/subcmd-install/0.greeting.sh`):** detects your distro, prints an overview, and asks whether to confirm every command.
+2. **Dependencies (`1.deps-router.sh`):** installs required packages using the matching `sdata/dist-*/` script.
+3. **System setups (`2.setups.sh`):** configures services, groups, and permissions.
+4. **Dotfiles (`3.files.sh`):** backs up clashing dirs/files to `~/ii-original-dots-backup` (when you confirm or pass non-interactive mode without `--skip-backup`), copies `dots/.config/`, `dots/.local/bin/wifi-hotspot`, and fonts to `~/.local/share/fonts/illogical-impulse-*`.
+5. **Hyprland plugins (`4.plugins.sh`):** if `pkg-config hyprland`, `git`, and `make` are available, builds and installs two optional plugins (failures are non-fatal; retry later with `./setup install-plugins`):
+   - **`hypr-window-rotate`** (`dox187/hypr-window-rotate`) → `~/.config/hypr/custom/plugins/hypr-window-rotate.so` (`Super + O` / `Super + Shift + O`)
+   - **`hypr-appguard`** (`Nitesh4546/hypr-appguard`) → `~/.local/lib/hypr-appguard/hypr-appguard.so` (`Super + U`, requires `libsodium`, `pangocairo`, `librsvg-2.0`, `gdk-pixbuf-2.0`, `wayland-client`, `xkbcommon`, and `wayland-scanner`)
+
+### `./setup` subcommands
+
+Verified directly from `setup`:
+
+| Command | Purpose |
+| --- | --- |
+| `./setup install` | Full install or reinstall (steps 0–4) |
+| `./setup install-deps` | Step 1 only: install system dependencies |
+| `./setup install-setups` | Step 2 only: configure permissions and services |
+| `./setup install-files` | Step 3 only: copy dotfiles to `~/.config` and `~/.local` |
+| `./setup install-plugins` | Step 4 only: install Hyprland plugins |
+| `./setup resetfirstrun` | Delete `~/.config/illogical-impulse/installed_true` so the first-run flow runs again |
+| `./setup uninstall` | Interactive uninstaller |
+| `./setup exp-update` | Experimental updater that syncs changed files without a full reinstall |
+| `./setup exp-merge` | Experimental git rebase helper against an `upstream` remote |
+| `./setup virtmon` | Dev only: create virtual monitors for multi-monitor testing |
+| `./setup checkdeps` | Dev only: check Arch/AUR package availability against the dependency list |
+| `./setup help` | Print global help (`./setup <subcommand> -h` for subcommand flags) |
+
+### Common `./setup install` flags
+
+From `sdata/subcmd-install/options.sh`:
+
+| Flag | Effect |
+| --- | --- |
+| `-f`, `--force` | Skip confirmation prompts (dangerous) |
+| `-F`, `--firstrun` | Act like it is the first run |
+| `-c`, `--clean` | Remove `${REPO_ROOT}/cache` first |
+| `-s`, `--skip-sysupdate` | Skip system upgrade (e.g. `sudo pacman -Syu`) |
+| `--core` | Skip `plasmaintg`, Fish, fontconfig, and misc configs |
+| `--skip-backup` | Do not back up conflicting files |
+| `--skip-alldeps` / `--skip-allsetups` / `--skip-allfiles` | Skip a full install step |
+| `--skip-hyprland` / `--skip-quickshell` / `--skip-fish` / `--skip-fontconfig` / `--skip-miscconf` | Skip a specific config target |
+| `--skip-hyprland-entry` | Skip copying the entry Hyprland config |
+| `--fontset ar` | Apply a preset fontconfig from `dots-extra/fontsets/` |
+| `--ignore-outdate` | Ignore outdate check on community `dist-*` scripts |
+| `--exp-files` | Use the experimental YAML file-copy script (`3.files-exp.yaml`) |
+| `--via-nix` | Experimental Nix/Home-manager dependency setup |
+
+## Update
+
+Clone the repo into `~/.cache` and run `./setup install`:
+
+```bash
+cd ~/.cache
+git clone https://github.com/Nitesh4546/logical-impulse
+cd logical-impulse
+./setup install
+```
+
+If `~/.cache/logical-impulse` already exists, pull the latest commits there instead:
+
+```bash
+cd ~/.cache/logical-impulse
+git stash && git pull && ./setup install
+```
+
+- `git stash` temporarily sets aside any uncommitted local edits inside the repo so `git pull` can run cleanly.
+- If you had local edits you want back afterward, restore them with `git stash pop` (if it reports a conflict, resolve the markers and run `git stash drop`).
+- If dependencies did not change, you can update only config files with `./setup install-files`.
+
+### Update from Settings
+
+You can also update directly inside Quickshell: open **Settings** (<kbd>Super</kbd> + <kbd>I</kbd>) &rarr; **About** &rarr; **Dotfiles**, then click **Update dotfiles**. It runs `scripts/dotfiles/update_dotfiles.sh`, saves up to 5 backups under `~/.local/share/logical-impulse-updater/backups`, and provides **Backtrack** to roll back to a previous backup.
+
+<div style="max-width: 720px; margin: 1rem 0 1.5rem;">
+  <Screenshot
+    src="/assets/settings-update.png"
+    alt="Settings About tab showing Dotfiles section with Files, Issues, Update dotfiles, and Backtrack buttons"
+    title="Settings -> About -> Dotfiles"
+    caption="Update dotfiles pulls main and syncs Quickshell and Hyprland configs; Backtrack restores saved backups."
+  />
+</div>
+
+## Uninstall
+
+<Aside type="caution" title="Review the deletion list">
+  `sdata/subcmd-uninstall/0.run.sh` warns that the uninstaller is not fully
+  tested and may not revert every change. Review the list before pressing `y`.
+</Aside>
+
+```bash
+cd logical-impulse
+./setup uninstall
+```
+
+For each list (installed targets from `~/.config/illogical-impulse/installed_listfile`
+and empty directories under `$XDG_CONFIG_HOME` and `$XDG_DATA_HOME/konsole`),
+the prompt accepts:
+
+- `v` — view the list (`less` or `cat`)
+- `e` — edit the list in `$EDITOR`, `nano`, `vim`, `nvim`, or `vi`
+- `y` — delete every listed path
+- `q` — quit without deleting
+
+Paths outside `$HOME` trigger an extra per-path confirmation.
+

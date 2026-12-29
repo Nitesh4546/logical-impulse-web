@@ -1,0 +1,106 @@
+---
+title: Keybinds
+description: Keyboard shortcuts and Quickshell IPC commands for logical-impulse.
+---
+
+Press <kbd>Super</kbd> + <kbd>/</kbd> at any time to open the live
+**Cheatsheet -> Keybinds** view generated from `hyprctl binds -j`.
+
+## Shell and overlays
+
+| Keybind | Action |
+| --- | --- |
+| <kbd>Super</kbd> | Toggle app launcher / search |
+| <kbd>Super</kbd> + <kbd>Tab</kbd> | Toggle workspace overview |
+| <kbd>Super</kbd> + <kbd>,</kbd> | Toggle full workspace overview |
+| <kbd>Super</kbd> + <kbd>A</kbd> | Toggle left sidebar (Intelligence, Notes, Translate) |
+| <kbd>Super</kbd> + <kbd>N</kbd> | Toggle right sidebar (quick toggles, notifications, Stopwatch, Calendar, To Do, Pomodoro) |
+| <kbd>Super</kbd> + <kbd>/</kbd> | Toggle cheatsheet (Keybinds, Commands, Timetable) |
+| <kbd>Super</kbd> + <kbd>J</kbd> | Toggle bar |
+| <kbd>Super</kbd> + <kbd>G</kbd> | Toggle floating widget overlay |
+| <kbd>Super</kbd> + <kbd>M</kbd> | Toggle media controls |
+| <kbd>Super</kbd> + <kbd>K</kbd> | Toggle on-screen keyboard |
+| <kbd>Super</kbd> + <kbd>I</kbd> | Open Settings |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Delete</kbd> | Toggle session menu |
+| <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>T</kbd> | Open wallpaper selector |
+| <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> | Random wallpaper |
+| <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | Toggle light / dark mode |
+| <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>R</kbd> | Restart Quickshell widgets |
+| <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>P</kbd> | Cycle panel family |
+
+## Windows, workspaces, and apps
+
+| Keybind | Action |
+| --- | --- |
+| <kbd>Super</kbd> + <kbd>Return</kbd> / <kbd>T</kbd> | Terminal (Kitty) |
+| <kbd>Super</kbd> + <kbd>E</kbd> / <kbd>W</kbd> / <kbd>C</kbd> | File manager / Browser / Code editor |
+| <kbd>Super</kbd> + <kbd>Q</kbd> | Close focused window |
+| <kbd>Super</kbd> + <kbd>D</kbd> / <kbd>F</kbd> | Maximize / Fullscreen |
+| <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> | Toggle float / tile |
+| <kbd>Super</kbd> + <kbd>P</kbd> | Pin window |
+| <kbd>Super</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> | Rotate window 90&deg; clockwise / reset rotation (`hypr-window-rotate` plugin) |
+| <kbd>Super</kbd> + <kbd>U</kbd> | Lock / guard window (`hypr-appguard` plugin) |
+| <kbd>Super</kbd> + <kbd>1</kbd>–<kbd>0</kbd> | Focus workspace 1–10 |
+| <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>0</kbd> | Move window to workspace 1–10 |
+| <kbd>Super</kbd> + <kbd>S</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> | Toggle scratchpad / send focused window to scratchpad |
+| <kbd>Super</kbd> + <kbd>L</kbd> / <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> | Lock screen / Suspend |
+
+## Utilities and screen tools
+
+| Keybind | Action |
+| --- | --- |
+| <kbd>Super</kbd> + <kbd>V</kbd> | Clipboard history (with pinned items) |
+| <kbd>Super</kbd> + <kbd>.</kbd> | Emoji picker |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Region screenshot |
+| <kbd>Print</kbd> / <kbd>Ctrl</kbd> + <kbd>Print</kbd> | Fullscreen screenshot (clipboard / clipboard + file) |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> / <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd> | Record region / fullscreen with sound |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> / <kbd>T</kbd> / <kbd>Q</kbd> | OCR to clipboard / Translate screen / Scan QR code |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | Color picker (`#RRGGBB` to clipboard) |
+
+## Launcher prefixes
+
+Type these into the launcher (<kbd>Super</kbd>):
+
+| Prefix | Mode |
+| --- | --- |
+| `>` | Application menu (`categorized`, `grid`, or `list` depending on `search.appMenuStyle`) |
+| `/` | Built-in actions (`/dark`, `/light`, `/wallpaper`, `/todo`, `/wipeclipboard`, etc.) |
+| `:` | Emoji picker |
+| `;` | Clipboard history |
+| `=` | Math evaluation |
+| `$` | Shell command |
+| `?` | Web search |
+
+## Sidebar navigation
+
+- **Left sidebar:** <kbd>Alt</kbd> + <kbd>Left</kbd> / <kbd>Alt</kbd> + <kbd>Right</kbd> cycles between Intelligence, Notes, and Translate.
+- **Right sidebar bottom group:** <kbd>Ctrl</kbd> + <kbd>Page Up</kbd> / <kbd>Page Down</kbd> switches Calendar, To Do, and Timer.
+- **Inside Timer:** <kbd>Page Up</kbd> / <kbd>Page Down</kbd> toggles Pomodoro and Stopwatch; <kbd>Space</kbd> or <kbd>S</kbd> starts/pauses, <kbd>R</kbd> resets, and <kbd>L</kbd> records a stopwatch lap.
+
+## IPC commands
+
+Useful for custom scripts or binds:
+
+```bash
+# Dynamic Island
+qs -c ii ipc call island toggle
+qs -c ii ipc call island tab dashboard   # dashboard | media | performance | tasks | ai
+qs -c ii ipc call island close
+
+# Cheatsheet (0 = Keybinds, 1 = Commands, 2 = Timetable)
+qs -c ii ipc call cheatsheet openTab 0
+qs -c ii ipc call cheatsheet close
+
+# Other shell modules
+qs -c ii ipc call learningPaths toggle
+qs -c ii ipc call layoutPicker toggle
+qs -c ii ipc call wallpaperSelector toggle
+qs -c ii ipc call sidebarLeft toggle
+qs -c ii ipc call sidebarRight open
+qs -c ii ipc call overlay toggle
+qs -c ii ipc call session toggle
+
+# Region tools
+qs -c ii ipc call region screenshot      # screenshot | record | recordWithSound | ocr | qr | search
+```
+

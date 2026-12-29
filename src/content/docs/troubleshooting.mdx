@@ -1,0 +1,98 @@
+---
+title: Troubleshooting
+description: Diagnostics and real recovery steps from ./diagnose, ./setup, and the dotfiles repository.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Every step on this page comes directly from `./diagnose`, `./setup`, and the
+scripts inside `Nitesh4546/logical-impulse`.
+
+## Run `./diagnose`
+
+From the root of your cloned repository, run:
+
+```bash
+cd logical-impulse
+./diagnose
+```
+
+It writes a report to `diagnose.result` (deleting any previous `diagnose.result`
+first) and checks:
+
+1. **Git repo info:** `git remote get-url origin`, `git rev-parse HEAD`, `git status`, `git submodule status --recursive`.
+2. **Distro info:** reads `ID` and `ID_LIKE` from `/etc/os-release`. *(Note: the current script also runs `cat os-release` without the leading `/`, which prints a file-not-found line you can ignore — check `/etc/os-release` manually if needed.)*
+3. **Environment variables:** `XDG_CACHE_HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, and `ILLOGICAL_IMPULSE_VIRTUAL_ENV`.
+4. **Python venv directory:** runs `ls -l ~/.local/state/quickshell/.venv`.
+5. **Versions:** `Hyprland --version`, `pacman -Q | grep -E 'quickshell|qt6-base'`, and `pacman -Q | grep '^illogical-impulse-'`.
+
+<Aside type="caution" title="Review diagnose.result before uploading">
+  At the end, `./diagnose` offers to upload `diagnose.result` to
+  `https://0x0.st` (a public pastebin with 15-day expiration). Press `n` (the
+  default) unless you need to share it, and inspect `diagnose.result` first.
+</Aside>
+
+`./diagnose` also refuses to run with `sudo` or as `root`.
+
+## Common script errors and what they mean
+
+### `./setup` aborts when run as root
+Both `./setup` and `./diagnose` abort if invoked with `sudo` or as `root`. Run
+them as your regular user.
+
+### `hyprctl dispatch workspace <n>` returns a Lua error
+This config uses Hyprland Lua, where `dispatch` is shorthand for
+`hl.dispatch(...)`. Use:
+
+```bash
+hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 8 }))'
+```
+
+### Missing Arch or AUR packages
+From the repo root, run the dependency checker:
+
+```bash
+./setup checkdeps
+```
+
+It fetches the Arch repo and AUR package lists with `pacman -Ssq` and
+`https://aur.archlinux.org/packages.gz` and prints any package names from the
+dependency list that do not exist. Avoid running it repeatedly because it
+downloads the full AUR package list each time.
+
+### `./setup exp-merge` stops mid-way
+From `sdata/subcmd-exp-merge/0.run.sh`:
+
+- **`You have uncommitted changes in the repository`** — commit or `git stash` your edits inside `logical-impulse` before running `exp-merge`.
+- **`No remote 'upstream' configured`** — `exp-merge` requires a git remote named `upstream`.
+- **`Rebase is still in progress`** — after resolving conflicts run `git rebase --continue`, or cancel with `git rebase --abort`.
+
+### Config path vs. installer state path
+The repo inherits a naming split from upstream:
+
+- Live Quickshell settings are in `~/.config/logical-impulse/config.json`.
+- `sdata/lib/environment-variables.sh` still sets `DOTS_CORE_CONFDIR="${XDG_CONFIG_HOME}/illogical-impulse"`, which holds `installed_listfile` (used by `./setup uninstall`) and `installed_true` (removed by `./setup resetfirstrun`).
+
+Do not delete `~/.config/illogical-impulse/installed_listfile` if you plan to
+use `./setup uninstall` later.
+
+## Quick recovery commands
+
+### Restart Quickshell widgets
+Press <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>R</kbd>.
+
+### Reset first-run state
+```bash
+./setup resetfirstrun
+```
+
+This deletes `${FIRSTRUN_FILE}` (`~/.config/illogical-impulse/installed_true`).
+
+### Check backups
+- `./setup install` backs up conflicting dotfiles to `~/ii-original-dots-backup` (unless `--skip-backup` was passed).
+- `scripts/dotfiles/update_dotfiles.sh` stores up to 5 timestamped backups in `~/.local/share/logical-impulse-updater/backups`.
+
+### Reporting an issue
+Attach the relevant lines from `diagnose.result` when opening an issue at
+[Nitesh4546/logical-impulse/issues](https://github.com/Nitesh4546/logical-impulse/issues).
+
