@@ -40,7 +40,7 @@ Click the top bar island to expand it, or jump straight to a tab via IPC
     {
       label: 'AI Usage',
       src: '/assets/island-ai.png',
-      caption: 'Usage limits and reset timers for Claude Code, Codex, and Antigravity.',
+      caption: 'Usage limits and reset timers for Claude Code, Codex, and Antigravity; keeps last known live data on timeout or transient error.',
     },
   ]}
 />
@@ -66,7 +66,7 @@ Open with <kbd>Super</kbd> + <kbd>/</kbd>, or call
     {
       label: 'Timetable',
       src: '/assets/cheatsheet-timetable.png',
-      caption: 'Weekly schedule grid synced with Google Calendar and date-based task strips.',
+      caption: 'Weekly schedule grid synced with Google Calendar, date-based task strips, and themed hover popups for events and tasks.',
     },
   ]}
 />
@@ -82,7 +82,7 @@ weekly timetable and the Dashboard calendar.
     {
       label: 'Weekly schedule',
       src: '/assets/cheatsheet-timetable.png',
-      caption: 'Full week grid updated every 5 minutes via gsync.py when Google Sync is configured.',
+      caption: 'Full week grid updated every 1 minute by default via gsync.py when Google Sync is configured.',
     },
     {
       label: 'Tasks tab',
@@ -123,7 +123,7 @@ layout with `search.appMenuStyle` in `~/.config/logical-impulse/config.json`.
     {
       label: 'Quick actions',
       src: '/assets/app-menu-actions.png',
-      caption: 'Built-in shell commands such as /dark, /light, /wallpaper, /todo, and /wipeclipboard (prefix /).',
+      caption: 'Built-in shell commands such as /dark, /light, /wallpaper, /ocr, /qr, /learn, /update, /updateplugins, /todo, and /wipeclipboard (prefix /).',
     },
     {
       label: 'Emoji picker',
@@ -199,8 +199,8 @@ Placeholder text is used on the Notes screenshot.
 
 ### Right sidebar (<kbd>Super</kbd> + <kbd>N</kbd>)
 
-Quick toggles (including Wi-Fi hotspot) and notifications sit above the
-bottom tool strip.
+Quick toggles (including Wi-Fi hotspot, OCR, QR scanner, and Learn) and
+notifications sit above the bottom tool strip.
 
 <Gallery
   id="sidebar-right"
@@ -239,8 +239,8 @@ bottom tool strip.
   />
   <Screenshot
     src="/assets/learning-paths.png"
-    alt="Learning Paths dashboard"
-    title="Learning Paths"
+    alt="Learn dashboard"
+    title="Learn"
     caption="Import .zip learning apps, manage local servers, and track streaks and heatmaps."
   />
   <Screenshot
@@ -269,7 +269,7 @@ Location: `dots/.config/quickshell/ii/modules/ii/background/widgets/`
 | **System Monitor** | Live CPU, memory, and system resource readout |
 | **App Usage** | Daily screen time and top apps breakdown |
 | **Todo** | Desktop task card synced with Dynamic Island and Google Tasks |
-| **Media Player** | Playback card with cover art and controls |
+| **Media Player** | Playback card with cover art, hover controls (on compact sizes), and `music_off` placeholders when idle |
 | **Weather** | Current conditions and forecast |
 | **Audio Visualizer** | Reactive Cava audio bars |
 | **Custom Image** | Pin an image directly on the wallpaper layer |

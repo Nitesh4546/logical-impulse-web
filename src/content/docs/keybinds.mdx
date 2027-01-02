@@ -64,7 +64,7 @@ Type these into the launcher (<kbd>Super</kbd>):
 | Prefix | Mode |
 | --- | --- |
 | `>` | Application menu (`categorized`, `grid`, or `list` depending on `search.appMenuStyle`) |
-| `/` | Built-in actions (`/dark`, `/light`, `/wallpaper`, `/todo`, `/wipeclipboard`, etc.) |
+| `/` | Built-in actions only — app results are hidden (`/accentcolor`, `/dark`, `/light`, `/wallpaper`, `/wallheavenwallpaper`, `/ocr`, `/qr`, `/learn`, `/todo`, `/superpaste`, `/update`, `/updateplugins`, `/wipeclipboard`) |
 | `:` | Emoji picker |
 | `;` | Clipboard history |
 | `=` | Math evaluation |
@@ -92,13 +92,14 @@ qs -c ii ipc call cheatsheet openTab 0
 qs -c ii ipc call cheatsheet close
 
 # Other shell modules
-qs -c ii ipc call learningPaths toggle
+qs -c ii ipc call learningPaths toggle   # Learn dashboard
 qs -c ii ipc call layoutPicker toggle
 qs -c ii ipc call wallpaperSelector toggle
 qs -c ii ipc call sidebarLeft toggle
 qs -c ii ipc call sidebarRight open
 qs -c ii ipc call overlay toggle
 qs -c ii ipc call session toggle
+qs -c ii ipc call lock activate
 
 # Region tools
 qs -c ii ipc call region screenshot      # screenshot | record | recordWithSound | ocr | qr | search

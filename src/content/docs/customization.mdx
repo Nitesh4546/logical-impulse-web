@@ -4,19 +4,20 @@ description: Quickshell config.json options, Hyprland Lua overrides, and optiona
 ---
 
 Most options can be changed graphically from Settings (<kbd>Super</kbd> +
-<kbd>I</kbd>), or directly in the config files below.
+<kbd>I</kbd>), which includes a **Search** popup (<kbd>Ctrl</kbd> + <kbd>F</kbd>),
+or directly in the config files below.
 
 ## Quickshell config
 
 Shell settings live at `~/.config/logical-impulse/config.json`. Settings pages
 under `modules/settings/`:
 
-- `QuickConfig` — wallpaper, transitions, light/dark mode, quick toggles
-- `GeneralConfig` — core behavior, time format, animations
-- `BarConfig` and `BarPillsConfig` — classic vs. pill bar, Dynamic Island tabs and thresholds
-- `WidgetsConfig` — clock varieties, System Monitor, Todo, App Usage, Weather, Visualizer
-- `InterfaceConfig` — layout, overview, appearance
-- `ServicesConfig`, `UsageConfig`, `WeatherConfigSection`, `AdvancedConfig`, and `About`
+- `QuickConfig` — wallpaper (including a theme-aware **Default** button), transitions, light/dark mode, bar auto-hide selector, quick toggles
+- `GeneralConfig` — core behavior, time format, animations, **Power & idle** battery/AC timeouts synced with `hypridle` (`apply_hypridle.py`), and **Learn** policy
+- `BarConfig` and `BarPillsConfig` — independent **Default** and **Pills** bar profiles; **Corner style** (`Hug` / `Float` / `Rect`) is scoped to Default, while capsule layout, presets, reusable `dot` separators, and Dynamic Island settings are scoped to Pills
+- `WidgetsConfig` — clock varieties (with shared `FontPickerDropdown`), System Monitor, Todo, App Usage, Media Player, Weather, Visualizer
+- `InterfaceConfig` — layout, overview, appearance, cursor/icon theme pickers, font dropdowns
+- `ServicesConfig`, `UsageConfig`, `WeatherConfigSection` (weather fields stay visible under Services; the bar show/hide toggle lives in Utility buttons), `AdvancedConfig`, and `About` (**Configuration**, **Dotfiles** updater, and privacy-safe **Config Export & Import**)
 
 Example snippet from `~/.config/logical-impulse/config.json`:
 
@@ -59,10 +60,20 @@ Example snippet from `~/.config/logical-impulse/config.json`:
 
 Valid values seen in the QML sources:
 
-- `bar.style`: `"pills"` or classic bar style
+- `bar.style`: `"pills"` or `"default"` (the two profiles are independent; Dynamic Island settings appear only when `"pills"` is selected)
 - `search.appMenuStyle`: `"categorized"`, `"grid"`, or `"list"`
 - `background.widgets.clock.style`: `"cookie"` or `"digital"`
 - `background.widgets.clock.digital.style`: `"classic"` (set `vertical` to `true` or `false`) or `"stacked"`
+- `googleSync.intervalMinutes`: `1` (default auto-sync interval in minutes)
+
+### Privacy-safe Config Export & Import
+
+In **Settings &rarr; About**, you can export your bar/pills layout, theme, widgets,
+and preferences as JSON while automatically stripping sensitive or machine-specific
+data (`appLock`, `googleSync`, `ai`, `networking`, `notes`, personal paths, API
+keys, passwords, tokens, and accounts). Importing backs up `config.json` to
+`config.json.pre-import.bak`, deep-merges shareable settings, preserves local
+private data, and reloads Quickshell.
 
 ## Hyprland Lua overrides
 
@@ -91,9 +102,10 @@ hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 8 }))'
 
 ## Google Calendar and Tasks sync (optional)
 
-`scripts/google/gsync.py` syncs every 5 minutes and notifies on sync errors. It
-copies your OAuth `credentials.json` to
-`~/.local/state/google/credentials.json` (never committed to git).
+`scripts/google/gsync.py` auto-syncs every 1 minute by default (loaded
+automatically on shell startup) and notifies on sync errors. It copies your
+OAuth `credentials.json` to `~/.local/state/google/credentials.json` (never
+committed to git).
 
 Open the local HTML walkthrough shipped with the dotfiles:
 

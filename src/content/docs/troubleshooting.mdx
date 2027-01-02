@@ -22,7 +22,7 @@ first) and checks:
 
 1. **Git repo info:** `git remote get-url origin`, `git rev-parse HEAD`, `git status`, `git submodule status --recursive`.
 2. **Distro info:** reads `ID` and `ID_LIKE` from `/etc/os-release`. *(Note: the current script also runs `cat os-release` without the leading `/`, which prints a file-not-found line you can ignore — check `/etc/os-release` manually if needed.)*
-3. **Environment variables:** `XDG_CACHE_HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, and `ILLOGICAL_IMPULSE_VIRTUAL_ENV`.
+3. **Environment variables:** `XDG_CACHE_HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, and `LOGICAL_IMPULSE_VIRTUAL_ENV`.
 4. **Python venv directory:** runs `ls -l ~/.local/state/quickshell/.venv`.
 5. **Versions:** `Hyprland --version`, `pacman -Q | grep -E 'quickshell|qt6-base'`, and `pacman -Q | grep '^illogical-impulse-'`.
 
@@ -67,14 +67,23 @@ From `sdata/subcmd-exp-merge/0.run.sh`:
 - **`No remote 'upstream' configured`** — `exp-merge` requires a git remote named `upstream`.
 - **`Rebase is still in progress`** — after resolving conflicts run `git rebase --continue`, or cancel with `git rebase --abort`.
 
-### Config path vs. installer state path
-The repo inherits a naming split from upstream:
+### Installer state path
+Both live Quickshell settings and installer state files now live under
+`~/.config/logical-impulse/`:
 
-- Live Quickshell settings are in `~/.config/logical-impulse/config.json`.
-- `sdata/lib/environment-variables.sh` still sets `DOTS_CORE_CONFDIR="${XDG_CONFIG_HOME}/illogical-impulse"`, which holds `installed_listfile` (used by `./setup uninstall`) and `installed_true` (removed by `./setup resetfirstrun`).
+- `config.json` — live Quickshell settings
+- `installed_listfile` — tracked paths used by `./setup uninstall`
+- `installed_true` — first-run marker removed by `./setup resetfirstrun`
 
-Do not delete `~/.config/illogical-impulse/installed_listfile` if you plan to
+Do not delete `~/.config/logical-impulse/installed_listfile` if you plan to
 use `./setup uninstall` later.
+
+### Lock screen (`Super + L`) fails to lock
+`scripts/hyprland/apply_hypridle.py` invokes Quickshell's lock IPC directly:
+
+```bash
+qs -c ii ipc call lock activate
+```
 
 ## Quick recovery commands
 
@@ -86,7 +95,7 @@ Press <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>R</kbd>.
 ./setup resetfirstrun
 ```
 
-This deletes `${FIRSTRUN_FILE}` (`~/.config/illogical-impulse/installed_true`).
+This deletes `${FIRSTRUN_FILE}` (`~/.config/logical-impulse/installed_true`).
 
 ### Check backups
 - `./setup install` backs up conflicting dotfiles to `~/ii-original-dots-backup` (unless `--skip-backup` was passed).

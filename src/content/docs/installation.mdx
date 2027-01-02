@@ -43,7 +43,7 @@ Dependency scripts exist under `sdata/` for:
 1. **Greeting (`sdata/subcmd-install/0.greeting.sh`):** detects your distro, prints an overview, and asks whether to confirm every command.
 2. **Dependencies (`1.deps-router.sh`):** installs required packages using the matching `sdata/dist-*/` script.
 3. **System setups (`2.setups.sh`):** configures services, groups, and permissions.
-4. **Dotfiles (`3.files.sh`):** backs up clashing dirs/files to `~/ii-original-dots-backup` (when you confirm or pass non-interactive mode without `--skip-backup`), copies `dots/.config/`, `dots/.local/bin/wifi-hotspot`, and fonts to `~/.local/share/fonts/illogical-impulse-*`.
+4. **Dotfiles (`3.files.sh`):** backs up clashing dirs/files to `~/ii-original-dots-backup` (when you confirm or pass non-interactive mode without `--skip-backup`), copies `dots/.config/`, `dots/.local/bin/wifi-hotspot`, and fonts to `~/.local/share/fonts/logical-impulse-*`.
 5. **Hyprland plugins (`4.plugins.sh`):** if `pkg-config hyprland`, `git`, and `make` are available, builds and installs two optional plugins (failures are non-fatal; retry later with `./setup install-plugins`):
    - **`hypr-window-rotate`** (`dox187/hypr-window-rotate`) → `~/.config/hypr/custom/plugins/hypr-window-rotate.so` (`Super + O` / `Super + Shift + O`)
    - **`hypr-appguard`** (`Nitesh4546/hypr-appguard`) → `~/.local/lib/hypr-appguard/hypr-appguard.so` (`Super + U`, requires `libsodium`, `pangocairo`, `librsvg-2.0`, `gdk-pixbuf-2.0`, `wayland-client`, `xkbcommon`, and `wayland-scanner`)
@@ -59,7 +59,7 @@ Verified directly from `setup`:
 | `./setup install-setups` | Step 2 only: configure permissions and services |
 | `./setup install-files` | Step 3 only: copy dotfiles to `~/.config` and `~/.local` |
 | `./setup install-plugins` | Step 4 only: install Hyprland plugins |
-| `./setup resetfirstrun` | Delete `~/.config/illogical-impulse/installed_true` so the first-run flow runs again |
+| `./setup resetfirstrun` | Delete `~/.config/logical-impulse/installed_true` so the first-run flow runs again |
 | `./setup uninstall` | Interactive uninstaller |
 | `./setup exp-update` | Experimental updater that syncs changed files without a full reinstall |
 | `./setup exp-merge` | Experimental git rebase helper against an `upstream` remote |
@@ -111,7 +111,7 @@ git stash && git pull && ./setup install
 
 ### Update from Settings
 
-You can also update directly inside Quickshell: open **Settings** (<kbd>Super</kbd> + <kbd>I</kbd>) &rarr; **About** &rarr; **Dotfiles**, then click **Update dotfiles**. It runs `scripts/dotfiles/update_dotfiles.sh`, saves up to 5 backups under `~/.local/share/logical-impulse-updater/backups`, and provides **Backtrack** to roll back to a previous backup.
+You can also update directly inside Quickshell: open **Settings** (<kbd>Super</kbd> + <kbd>I</kbd>) &rarr; **About** &rarr; **Dotfiles**, then click **Update dotfiles** (or run `/update` from the launcher; use `/updateplugins` to update Hyprland plugins with native `pkexec` auth and notifications). It runs `scripts/dotfiles/update_dotfiles.sh`, saves up to 5 backups under `~/.local/share/logical-impulse-updater/backups`, and provides **Backtrack** to roll back to a previous backup.
 
 <div style="max-width: 720px; margin: 1rem 0 1.5rem;">
   <Screenshot
@@ -134,7 +134,7 @@ cd logical-impulse
 ./setup uninstall
 ```
 
-For each list (installed targets from `~/.config/illogical-impulse/installed_listfile`
+For each list (installed targets from `~/.config/logical-impulse/installed_listfile`
 and empty directories under `$XDG_CONFIG_HOME` and `$XDG_DATA_HOME/konsole`),
 the prompt accepts:
 

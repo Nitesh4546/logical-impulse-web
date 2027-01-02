@@ -11,7 +11,7 @@ template: splash
 
   <section class="li-hero-copy">
     <h1>logical-impulse</h1>
-    <p>My Hyprland (Lua) and Quickshell (<code>ii</code>) dotfiles, forked from <code>end-4/dots-hyprland</code> with a pill bar, a 5-tab Dynamic Island, a live cheatsheet, Learning Paths, and Google Calendar and Tasks sync.</p>
+    <p>My Hyprland (Lua) and Quickshell (<code>ii</code>) dotfiles, forked from <code>end-4/dots-hyprland</code> with independent Default and Pills bar profiles, a 5-tab Dynamic Island, a live cheatsheet, Learn, and 1-minute Google Calendar and Tasks sync.</p>
     <div class="li-actions">
       <a class="li-btn li-btn-primary" href="/logical-impulse-web/showcase/">Showcase</a>
       <a class="li-btn" href="/logical-impulse-web/installation/">Quick Start</a>
@@ -49,12 +49,12 @@ template: splash
 
     <article class="li-feature-row">
       <figure class="li-feature-media">
-        <img src="/logical-impulse-web/assets/learning-paths.png" alt="Learning Paths dashboard with path cards, calendar grid, and activity heatmap" loading="lazy" />
+        <img src="/logical-impulse-web/assets/learning-paths.png" alt="Learn dashboard with path cards, calendar grid, and activity heatmap" loading="lazy" />
       </figure>
       <div class="li-feature-text">
-        <h3>Learning Paths</h3>
+        <h3>Learn</h3>
         <p>Imports static, SPA, or dynamic <code>.zip</code> web apps straight into the shell, starts or stops per-path local servers, and tracks daily progress with streaks and a 16-week activity heatmap.</p>
-        <span class="li-feature-meta">IPC: <code>qs -c ii ipc call learningPaths toggle</code></span>
+        <span class="li-feature-meta">Launcher: <code>/learn</code> &middot; IPC: <code>qs -c ii ipc call learningPaths toggle</code></span>
         <br />
         <a class="li-inline-link" href="/logical-impulse-web/showcase/#more">See more views &rarr;</a>
       </div>
@@ -91,11 +91,11 @@ template: splash
       </li>
       <li>
         <strong>Google Calendar and Tasks sync</strong>
-        <span><code>gsync.py</code> polls every 5 minutes using a local copy of <code>credentials.json</code> under <code>~/.local/state/google/</code>.</span>
+        <span><code>gsync.py</code> polls every 1 minute by default (loaded automatically on startup) using a local copy of <code>credentials.json</code> under <code>~/.local/state/google/</code>.</span>
       </li>
       <li>
-        <strong>Screen tools and Wi-Fi hotspot</strong>
-        <span>Region snip, screen recording with audio, OCR, QR scanner, screen translator, color picker, and a hotspot toggle backed by <code>~/.local/bin/wifi-hotspot</code>.</span>
+        <strong>Screen tools, quick actions, and Wi-Fi hotspot</strong>
+        <span>Region snip, screen recording with audio, OCR, QR scanner, screen translator, color picker, right-sidebar quick toggles (OCR, QR, Learn), <code>/update</code> and <code>/updateplugins</code> launcher actions, and a hotspot toggle backed by <code>~/.local/bin/wifi-hotspot</code>.</span>
       </li>
       <li>
         <strong>Layout picker and session menu</strong>
@@ -108,12 +108,12 @@ template: splash
     <h2>Built on end-4/dots-hyprland</h2>
     <p>The base compositor config, shell structure, Matugen integration, and setup framework come from <a href="https://github.com/end-4/dots-hyprland">end-4/dots-hyprland</a>. What I changed or added in this fork:</p>
     <ul>
-      <li>Pill-style top bar with anti-aliased capsules (<code>BarCapsule.qml</code>) and the expandable 5-tab Dynamic Island (including the AI Usage tab).</li>
-      <li>Cheatsheet additions: searchable Commands with JSON bulk import and the weekly Timetable integrated with tasks.</li>
-      <li>Learning Paths workspace (<code>modules/ii/learningPaths/</code> and <code>scripts/learningpaths.py</code>).</li>
-      <li>Native Quickshell wallpaper reveal transitions (<code>none</code>, <code>fade</code>, <code>wipe</code>, <code>zoom</code>, <code>circle</code>).</li>
-      <li>Google Calendar and Tasks 5-minute sync script with a local HTML setup guide (<code>scripts/google/</code>).</li>
-      <li>Three selectable app menu styles (<code>categorized</code>, <code>grid</code>, <code>list</code>), Wi-Fi hotspot service and helper script, and Hyprland Lua config layout with user overrides under <code>~/.config/hypr/custom/</code>.</li>
+      <li>Independent Default and Pills bar profiles, anti-aliased pill capsules (<code>BarCapsule.qml</code>), and the expandable 5-tab Dynamic Island (including the AI Usage tab with timeout fallback).</li>
+      <li>Cheatsheet additions: searchable Commands with JSON bulk import and the weekly Timetable integrated with tasks and themed hover popups.</li>
+      <li>Learn workspace (<code>modules/ii/learningPaths/</code> and <code>scripts/learningpaths.py</code>), also accessible via <code>/learn</code> and right-sidebar quick toggles.</li>
+      <li>Native Quickshell wallpaper reveal transitions (<code>none</code>, <code>fade</code>, <code>wipe</code>, <code>zoom</code>, <code>circle</code>), theme-aware default wallpaper button, and cursor/icon/font pickers.</li>
+      <li>Google Calendar and Tasks 1-minute auto-sync script with a local HTML setup guide (<code>scripts/google/</code>).</li>
+      <li>Three selectable app menu styles (<code>categorized</code>, <code>grid</code>, <code>list</code>), privacy-safe config export/import, Power &amp; idle battery/AC settings synced with <code>hypridle</code>, and Hyprland Lua config layout with user overrides under <code>~/.config/hypr/custom/</code>.</li>
     </ul>
     <p style="margin-top: 1rem;">Other projects and credits: <a href="https://github.com/duxlabs-dev/dux-shell">duxlabs-dev/dux-shell</a>, <a href="https://github.com/XephyLon/immaterial-impulse">XephyLon/immaterial-impulse</a>, <a href="https://github.com/pctrade/end4-pC">pctrade/end4-pC</a>, <a href="https://hyprland.org/">Hyprland</a>, <a href="https://quickshell.outfoxxed.me/">Quickshell</a>, and <a href="https://github.com/InioX/matugen">Matugen</a>. Showcase video music: Japanese (Royalty Free Music) &ndash; &ldquo;WINDING TIDES&rdquo; by Kuukiko.</p>
   </section>
